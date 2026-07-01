@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MenuItem {
+  id            String   @id @default(cuid())
+  name          String
+  nameEn        String
+  description   String
+  descriptionEn String
+  price         Int
+  category      String
+  image         String?
+  isPopular     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("menu_items")
+  @@index([category])
+}
+
+model Location {
+  id               String   @id @default(cuid())
+  name             String
+  nameEn           String
+  address          String
+  addressEn        String
+  phone            String
+  email            String
+  operatingHours   String
+  operatingHoursEn String
+  latitude         Float?
+  longitude        Float?
+  status           String   @default("ACTIVE")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("locations")
+}
+
+model Career {
+  id             String   @id @default(cuid())
+  title          String
+  titleEn        String
+  department     String
+  departmentEn   String
+  location       String
+  locationEn     String
+  type           String
+  description    String
+  descriptionEn  String
+  requirements   String   // JSON disimpan sebagai string
+  requirementsEn String   // JSON disimpan sebagai string
+  benefits       String   // JSON disimpan sebagai string
+  benefitsEn     String   // JSON disimpan sebagai string
+  salaryMin      Int?
+  salaryMax      Int?
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("careers")
+}
+
+model NewsArticle {
+  id          String   @id @default(cuid())
+  title       String
+  titleEn     String
+  content     String
+  contentEn   String
+  excerpt     String
+  excerptEn   String
+  author      String
+  category    String
+  categoryEn  String
+  image       String?
+  status      String   @default("DRAFT")
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("news_articles")
+}
+
+model GalleryItem {
+  id            String   @id @default(cuid())
+  title         String
+  titleEn       String
+  description   String
+  descriptionEn String
+  image         String
+  category      String
+  categoryEn    String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("gallery_items")
+}
+
+model Story {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  roleEn    String
+  story     String
+  storyEn   String
+  image     String?
+  rating    Int      @default(5)
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("stories")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
