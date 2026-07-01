@@ -3,12 +3,12 @@ name = "kopi-sore-website"
 compatibility_date = "2024-11-06"
 pages_build_output_dir = "out"
 
-# Database D1
+# Database D1 - Isi dengan kredensial kamu sendiri!
 [[d1_databases]]
 binding = "kopi_sore_db"
 database_name = "kopi-sore-db"
-database_id = "55a53227-11e9-48d5-b99b-2d27a9ce5139"
+database_id = "YOUR_DATABASE_ID_HERE"
 
 # Environment variables
 [vars]
-JWT_SECRET = "your-super-secret-jwt-key-here"
+JWT_SECRET = "YOUR_SUPER_SECRET_JWT_KEY_HERE"
